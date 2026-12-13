@@ -7,24 +7,24 @@ class WalletScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     const double walletBalance = 1500.50;
 
-    final List> transactions = [
+    final transactions = [
       {
-        "title": "বিকাশ ডিপোজিট",
-        "amount": "+৳ 500.00",
-        "date": "গতকাল, ৩:১৫ PM",
-        "credit": true,
+        'title': 'বিকাশ রিসিভ',
+        'amount': '+ 500.00',
+        'date': 'আজ, ৩:৫০ PM',
+        'credit': true,
       },
       {
-        "title": "মোবাইল রিচার্জ",
-        "amount": "-৳ 1,000.00",
-        "date": "আজ, ১১:১০ AM",
-        "credit": false,
+        'title': 'পেট্রোল হিসাব',
+        'amount': '- 1,000.00',
+        'date': 'আজ, ১১:১০ AM',
+        'credit': false,
       },
       {
-        "title": "ক্যাশব্যাক",
-        "amount": "+৳ 50.00",
-        "date": "৩ দিন আগে",
-        "credit": true,
+        'title': 'ক্যাশব্যাক',
+        'amount': '+ 50.00',
+        'date': 'আজ, নিয়ম অনুযায়ী',
+        'credit': true,
       },
     ];
 
@@ -53,7 +53,7 @@ class WalletScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const Text(
-                      'বর্তমান ওয়ালেট ব্যালেন্স',
+                      'বর্তমান ওয়ালেটের ব্যালেন্স',
                       style: TextStyle(
                         color: Colors.white70,
                         fontSize: 14,
@@ -68,38 +68,38 @@ class WalletScreen extends StatelessWidget {
                         fontWeight: FontWeight.bold,
                       ),
                     ),
-                    const SizedBox(height: 20),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        ElevatedButton.icon(
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.white,
-                            foregroundColor: Colors.green.shade800,
-                          ),
-                          onPressed: () {},
-                          icon: const Icon(Icons.add),
-                          label: const Text('টাকা অ্যাড করুন'),
-                        ),
-                        OutlinedButton.icon(
-                          style: OutlinedButton.styleFrom(
-                            side: const BorderSide(color: Colors.white),
-                            foregroundColor: Colors.white,
-                          ),
-                          onPressed: () {},
-                          icon: const Icon(Icons.send),
-                          label: const Text('সেন্ড মানি'),
-                        ),
-                      ],
-                    ),
                   ],
                 ),
+              ),
+              const SizedBox(height: 20),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  ElevatedButton.icon(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.white,
+                      foregroundColor: Colors.green.shade900,
+                    ),
+                    onPressed: () {},
+                    icon: const Icon(Icons.add),
+                    label: const Text('টাকা অ্যাড করুন'),
+                  ),
+                  OutlinedButton.icon(
+                    style: OutlinedButton.styleFrom(
+                      side: const BorderSide(color: Colors.white),
+                      foregroundColor: Colors.white,
+                    ),
+                    onPressed: () {},
+                    icon: const Icon(Icons.send),
+                    label: const Text('সেন্ড মানি'),
+                  ),
+                ],
               ),
               const SizedBox(height: 24),
               const Text(
                 'সাম্প্রতিক লেনদেনসমূহ',
                 style: TextStyle(
-                  fontSize: 18,
+                  fontSize: 16,
                   fontWeight: FontWeight.bold,
                   color: Colors.black87,
                 ),
@@ -110,7 +110,7 @@ class WalletScreen extends StatelessWidget {
                   itemCount: transactions.length,
                   itemBuilder: (context, index) {
                     final tx = transactions[index];
-                    final bool isCredit = tx['credit'];
+                    final bool isCredit = tx['credit'] as bool;
                     return Card(
                       elevation: 1,
                       margin: const EdgeInsets.only(bottom: 10),
@@ -119,22 +119,24 @@ class WalletScreen extends StatelessWidget {
                       ),
                       child: ListTile(
                         leading: CircleAvatar(
-                          backgroundColor: isCredit ? Colors.green.shade50 : Colors.red.shade50,
+                          backgroundColor: isCredit
+                              ? Colors.green.shade50
+                              : Colors.red.shade50,
                           child: Icon(
                             isCredit ? Icons.arrow_downward : Icons.arrow_upward,
                             color: isCredit ? Colors.green : Colors.red,
                           ),
                         ),
                         title: Text(
-                          tx['title'],
+                          tx['title'] as String,
                           style: const TextStyle(fontWeight: FontWeight.bold),
                         ),
                         subtitle: Text(
-                          tx['date'],
+                          tx['date'] as String,
                           style: const TextStyle(fontSize: 12, color: Colors.grey),
                         ),
                         trailing: Text(
-                          tx['amount'],
+                          tx['amount'] as String,
                           style: TextStyle(
                             fontWeight: FontWeight.bold,
                             color: isCredit ? Colors.green : Colors.red,
